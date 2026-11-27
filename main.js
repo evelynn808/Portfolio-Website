@@ -72,7 +72,7 @@ const materialTextureMap = {
  */
 const spriteSheets = {
   'Sleep Anim':      { fps: 1 }, // 1 frame
-  'Walking':         { fps: 6 }, // 6 frameyuijjkmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmms
+  'Walking':         { fps: 6 }, // 6 frame
   // `frames` is only needed if the mesh's UVs show the WHOLE sheet instead of one
   // frame; the mesh is then cropped to one frame at a time. Blender's duplicate
   // names ("Rain.001", "Rain.002"...) automatically use the entry for "Rain".
