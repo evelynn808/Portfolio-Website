@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Evelyn's Room</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./player.css">
+  <link rel="preload" as="image" href="/mousesprite/mouse_idle.png">
+  <link rel="preload" as="image" href="/mousesprite/mouse_clickable.png">
+  <link rel="preload" as="image" href="/mousesprite/mouse_loading.png">
+</head>
+
+
+
+<body>
+  <div id="cursor" aria-hidden="true"></div>
+
+
+  <nav id="main-nav">
+    <a href="#home">Home</a>
+    <a href="#music">Music</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section class="snap-section" id="home">
+    <div class="content">
+      <h1>Evelyn's Room</h1>
+      <p>Welcome to the centralized Evelyn headquarters. <br> Everything of mine you can find here. <br> ₍₍ (ง ˙ω˙)ว ⁾⁾</p>
+    </div>
+  </section>
+
+  <section class="snap-section" id="music">
+    <div class="content">
+      <h1>My Music</h1>
+      <p>Just press the download button to get yourself a copy of my music! <br> Otherwise you can listen with the built in listener. <br> (〃´∀｀)ノ♪♬</p>
+    </div>
+
+    <div class="content player-panel" id="music-player">
+    <div class="now-album" id="np-album"></div>
+    <div class="now-playing" id="np-title">-</div>
+    <div class="np-status" id="np-status"></div>
+
+    <div class="controls">
+      <button type="button" id="btn-prev">Prev</button>
+      <button type="button" id="btn-play">Play</button>
+      <button type="button" id="btn-next">Next</button>
+      <a class="np-download" id="np-download" href="#" download>Download</a>
+    </div>
+
+    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Seek">
+    <div class="time-row">
+      <span id="time">0:00 / 0:00</span>
+      <label class="volume-row">Vol
+        <input type="range" id="volume" min="0" max="1" step="0.01" value="0.8" aria-label="Volume">
+      </label>
+    </div>
+
+    <ul class="track-list" id="track-list"></ul>
+    </div>
+  </section>
+
+  <section class="snap-section" id="portfolio">
+    <div class="content">
+      <h1>My Frontend Portfolio</h1>
+      <p>As you may or may not know I got my degree in computer science. Feel free to look through my portfolio and if you are interested in working go to my contact section!</p>
+    </div>
+  </section>
+
+  <section class="snap-section" id="contact">
+    <div class="content">
+      <h1>Contact Me</h1>
+      <p>Socials Linked Here</p>
+    </div>
+  </section>
+
+  <!-- Debug overlay: only shown when debug mode is on (press D, or add ?debug to the URL) -->
+  <div id="camera-coords" hidden></div>
+  <script type="module" src="./cursor.js"></script>
+  <script type="module" src="./main.js"></script>
+  <script type="module" src="./player.js"></script>
+</body>
+</html>

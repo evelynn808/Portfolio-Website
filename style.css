@@ -1,0 +1,209 @@
+/* ------------------------------------------------------------------ *
+ * Fonts (files live in public/fonts/, served from /fonts/)
+ * ------------------------------------------------------------------ */
+@font-face {
+  font-family: 'Midnight';
+  src: url('/fonts/Midnight.ttf') format('truetype');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Ribel';
+  src: url('/fonts/Ribel.ttf') format('truetype');
+  font-display: swap;
+}
+
+/* ------------------------------------------------------------------ *
+ * Custom pixel cursor
+ * ------------------------------------------------------------------ */
+:root {
+  --cursor-scale: 2;      /* 32px frames drawn at 64px; keep it an integer */
+  --cursor-fps-ms: 850ms; /* time for one full 4-frame loop */
+}
+
+html {
+  scrollbar-width: none;            /* Firefox */
+}
+html::-webkit-scrollbar {
+  display: none;                    /* Chrome, Edge, Safari */
+}
+/* Hide the native cursor everywhere (links have their own, hence !important) */
+/* Added by cursor.js only after it successfully starts */
+html.custom-cursor,
+html.custom-cursor body,
+html.custom-cursor canvas,
+html.custom-cursor a,
+html.custom-cursor * {
+  cursor: none !important;
+}
+
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width:  calc(32px * var(--cursor-scale));
+  height: calc(32px * var(--cursor-scale));
+  pointer-events: none;
+  z-index: 9999;               /* above nav (20) and debug readout (100) */
+  opacity: 0;                  /* revealed on first mouse move */
+  image-rendering: pixelated;  /* keeps pixel art crisp */
+  background-repeat: no-repeat;
+  background-size: calc(128px * var(--cursor-scale)) calc(32px * var(--cursor-scale));
+  background-image: url('/mousesprite/mouse_idle.png');
+  animation: cursor-play var(--cursor-fps-ms) steps(4) infinite;
+  will-change: transform;
+}
+
+#cursor.visible { opacity: 1; }
+
+#cursor.clickable { background-image: url('/mousesprite/mouse_clickable.png'); }
+
+/* Loading wins over hover */
+body.is-loading #cursor {
+  background-image: url('/mousesprite/mouse_loading.png');
+}
+
+/* 4 frames: slide the sheet left by its full width in 4 discrete steps */
+@keyframes cursor-play {
+  from { background-position-x: 0; }
+  to   { background-position-x: calc(-128px * var(--cursor-scale)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cursor { animation: none; }
+}
+
+/* Touch devices have no cursor */
+@media (hover: none), (pointer: coarse) {
+  #cursor { display: none; }
+}
+
+:root {
+  --font-display: 'Ribel', serif;     /* titles */
+  --font-body: 'Midnight', sans-serif; /* text + nav */
+}
+
+/* ------------------------------------------------------------------ *
+ * Page
+ * ------------------------------------------------------------------ */
+html {
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth; /* nav links glide instead of jump */
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-weight: normal; /* custom fonts have one weight; avoids faux bold/light */
+}
+
+/* The three.js canvas sits fixed behind all page content */
+canvas#scene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+
+.snap-section {
+  height: 100vh;
+  height: 100svh; /* mobile: the visible height, not the height with the address bar hidden */
+  scroll-snap-align: start;
+  position: relative;
+}
+
+/* ------------------------------------------------------------------ *
+ * Nav
+ * ------------------------------------------------------------------ */
+#main-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  gap: 2.5rem;
+  padding: 1.5rem 3rem;
+  z-index: 20;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+#main-nav a {
+  color: white;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-size: 1.5rem;
+}
+
+/* ------------------------------------------------------------------ *
+ * Section content
+ * ------------------------------------------------------------------ */
+.content {
+  position: absolute;
+  bottom: 10%;
+  left: 5%;
+  color: white;
+  z-index: 10;
+  max-width: 500px;
+
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  pointer-events: none;
+}
+
+.content.active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.content h1 {
+  font-family: var(--font-display);
+  font-weight: normal;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem 0;
+}
+
+.content p {
+  font-family: var(--font-body);
+  font-weight: normal;
+  font-size: clamp(1rem, 1.5vw, 1.25rem);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 40ch;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Debug mode
+ * ------------------------------------------------------------------ */
+body.debug .snap-section,
+body.debug .content,
+body.debug .content.active {
+  pointer-events: none;
+}
+
+/* Lift the canvas above the page (below text at 10 and nav at 20) so it
+   receives drag/scroll events for OrbitControls. */
+body.debug canvas#scene {
+  z-index: 5;
+  touch-action: none;
+}
+
+#camera-coords {
+  position: fixed;
+  top: 60px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 12px;
+  font-family: monospace;
+  font-size: 12px;
+  border-radius: 4px;
+  z-index: 100;
+  white-space: pre;
+}

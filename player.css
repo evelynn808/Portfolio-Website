@@ -1,0 +1,156 @@
+/* ------------------------------------------------------------------ *
+ * Music player panel (lives inside #music, fades in like .content)
+ * It also has the class "content", so it inherits the fade/active
+ * behavior; the rules below just reposition and style it.
+ * ------------------------------------------------------------------ */
+.player-panel {
+  left: auto;
+  right: 5%;
+  width: min(420px, 90vw);
+  max-width: none;
+  box-sizing: border-box;
+  padding: 1.25rem 1.5rem;
+  background: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-body);
+}
+
+.player-panel button,
+.player-panel a {
+  font-family: var(--font-body);
+  color: white;
+}
+
+.now-playing {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.now-album {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 0.15rem;
+}
+
+.np-status {
+  min-height: 1.2em;
+  font-size: 0.85rem;
+  color: #ff9aa8;
+  margin-bottom: 0.5rem;
+}
+
+.controls {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0.75rem;
+}
+
+.controls button,
+.track-download,
+.np-download {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 0.35rem 0.9rem;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.controls button:hover,
+.track-download:hover,
+.np-download:hover,
+.controls button:focus-visible,
+.track-download:focus-visible,
+.np-download:focus-visible {
+  background: rgba(255, 255, 255, 0.18);
+  outline: none;
+}
+
+.controls .np-download {
+  margin-left: auto;
+}
+
+.player-panel input[type='range'] {
+  width: 100%;
+  accent-color: white;
+  margin: 0;
+}
+
+.time-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.volume-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.volume-row input[type='range'] {
+  width: 90px;
+}
+
+.track-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 11rem;
+  overflow-y: auto;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.track-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.track-pick {
+  flex: 1;
+  text-align: left;
+  background: none;
+  border: none;
+  padding: 0.25rem 0;
+  font-size: 1rem;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.track-pick:hover,
+.track-pick:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+.track-list li.current .track-pick {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.track-download {
+  font-size: 0.8rem;
+  padding: 0.2rem 0.6rem;
+}
+
+/* Narrow screens: put the panel at the top so it doesn't overlap the section text */
+@media (max-width: 900px) {
+  .player-panel {
+    left: 5%;
+    right: 5%;
+    width: auto;
+    top: 6rem;
+    bottom: auto;
+  }
+}
