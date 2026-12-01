@@ -7,7 +7,8 @@
     "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "icons": "node scripts/copy-icons.mjs"
   },
   "keywords": [],
   "type": "commonjs",
@@ -15,6 +16,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "simple-icons": "^16.39.0",
     "vite": "^8.3.8"
   }
 }
