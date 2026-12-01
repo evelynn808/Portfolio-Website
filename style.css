@@ -185,6 +185,13 @@ canvas#scene {
   margin: 0;
 }
 
+/* fit.js adds .overlapped to a description block that would run into the player or viewer
+   next to it, so it fades out instead of overlapping. */
+.snap-section .content.overlapped {
+  opacity: 0;
+  pointer-events: none;
+}
+
 /* Readability: every text block sits on a dark panel so the bright 3D scene can't wash it out.
    (The music player and project viewer have their own panels and override this.) */
 .content {
@@ -328,6 +335,7 @@ canvas#scene {
   .site-frames iframe { height: 24vh; }
   .site-foot { justify-content: flex-end; }
   .site-foot span { display: none; }
+  .player-panel .track-list { max-height: 8rem; }
 }
 
 /* ------------------------------------------------------------------ *
